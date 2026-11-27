@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poroto preparado - ante el Fenómeno El Niño</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Kalam:wght@700&family=Nunito:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="page-wrapper">
+    <!-- Top Rain Cloud Decorative Element (visible on Inicio / general header) -->
+    <div class="rain-cloud-decor" aria-hidden="true">
+      <svg viewBox="0 0 180 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Cloud shape -->
+        <path d="M45 78C26.5 78 14 65.5 14 50C14 35.8 24.8 24.1 38.8 22.3C44.5 9.2 57.6 0 73 0C92.2 0 108 14.3 110.2 32.8C113.5 31.3 117.2 30.5 121 30.5C136.5 30.5 149 42.5 149 57.5C149 72.5 136.5 78 121 78H45Z" fill="#5288C1"/>
+        <path d="M35 84C19 84 8 73 8 59.5C8 46.8 18.2 36.5 31 35.5C36.8 23.5 49 15 63.5 15C81.5 15 96.2 28.2 98.2 45.2C101.2 43.8 104.8 43 108.5 43C122.8 43 134 53.8 134 67C134 80.2 122.8 84 108.5 84H35Z" fill="#639CD3"/>
+        <!-- Rain drops -->
+        <g stroke="#64A8E0" stroke-width="3.2" stroke-linecap="round">
+          <line x1="35" y1="92" x2="29" y2="106" />
+          <line x1="52" y1="94" x2="46" y2="108" />
+          <line x1="70" y1="92" x2="64" y2="106" />
+          <line x1="88" y1="94" x2="82" y2="108" />
+          <line x1="106" y1="92" x2="100" y2="106" />
+          <line x1="122" y1="94" x2="116" y2="108" />
+
+          <line x1="28" y1="115" x2="22" y2="129" />
+          <line x1="45" y1="118" x2="39" y2="132" />
+          <line x1="63" y1="115" x2="57" y2="129" />
+          <line x1="81" y1="118" x2="75" y2="132" />
+          <line x1="99" y1="115" x2="93" y2="129" />
+          <line x1="115" y1="118" x2="109" y2="132" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Header Background Wave -->
+    <div class="bg-top-wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <path fill="#bce0fd" fill-opacity="0.65" d="M0,160L60,149.3C120,139,240,117,360,128C480,139,600,181,720,186.7C840,192,960,160,1080,144C1200,128,1320,128,1380,128L1440,128L1440,0L1380,0C1320,0,1200,0,1080,0C960,0,840,0,720,0C600,0,480,0,360,0C240,0,120,0,60,0L0,0Z"></path>
+      </svg>
+    </div>
+
+    <!-- HEADER (Shared across all tabs) -->
+    <header class="site-header">
+      <div class="brand-area" onclick="switchTab('inicio')" role="button" tabindex="0">
+        <!-- Circular Logo Image (Church of Poroto) -->
+        <div class="brand-logo-circle">
+          <img src="plaza.jpeg" alt="Iglesia de Poroto" class="brand-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="image-placeholder" style="display:none;">Foto Logo</div>
+        </div>
+
+        <div class="brand-titles">
+          <h1 class="main-title">Poroto preparado</h1>
+          <p class="sub-title">ante el Fenómeno El Niño</p>
+          <!-- Yellow Swoish underline -->
+          <svg class="yellow-underline" viewBox="0 0 380 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 17C95 4 255 2 372 12C376 12.5 377 16 371 16.5C255 8 105 9 5 17Z" fill="#EAB338"/>
+            <path d="M35 19C130 11 275 11 375 14" stroke="#F4C75B" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Navigation Pill Bar -->
+      <nav class="nav-pill-bar" aria-label="Navegación principal">
+        <button class="nav-btn active" data-tab="inicio" onclick="switchTab('inicio')">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3L3 10.5V20C3 20.55 3.45 21 4 21H9.5V15C9.5 14.45 9.95 14 10.5 14H13.5C14.05 14 14.5 14.45 14.5 15V21H20C20.55 21 21 20.55 21 20V10.5L12 3Z"/>
+          </svg>
+          <span>Inicio</span>
+        </button>
+
+        <button class="nav-btn" data-tab="mapa" onclick="switchTab('mapa')">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2ZM12 11.5C10.62 11.5 9.5 10.38 9.5 9C9.5 7.62 10.62 6.5 12 6.5C13.38 6.5 14.5 7.62 14.5 9C14.5 10.38 13.38 11.5 12 11.5Z"/>
+          </svg>
+          <span>Mapa</span>
+        </button>
+
+        <button class="nav-btn" data-tab="prevencion" onclick="switchTab('prevencion')">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L4 5.5V11.5C4 16.85 7.4 21.82 12 23C16.6 21.82 20 16.85 20 11.5V5.5L12 2ZM10.5 16L6.8 12.3L8.2 10.9L10.5 13.2L15.8 7.9L17.2 9.3L10.5 16Z"/>
+          </svg>
+          <span>Prevención</span>
+        </button>
+
+        <button class="nav-btn" data-tab="contacto" onclick="switchTab('contacto')">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4ZM20 8L12 13L4 8V6L12 11L20 6V8Z"/>
+          </svg>
+          <span>Contacto</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="main-content">
+
+      <!-- ==========================================
+           TAB 1: INICIO (Página Principal)
+           ========================================== -->
+      <section id="tab-inicio" class="tab-section active">
+        <!-- Hero Row -->
+        <div class="hero-section">
+          <div class="hero-left">
+            <div class="hero-Sparkles" aria-hidden="true">
+              <svg viewBox="0 0 50 65" fill="none">
+                <path d="M35 8L12 18" stroke="#F4C145" stroke-width="6" stroke-linecap="round"/>
+                <path d="M32 30L6 32" stroke="#F4C145" stroke-width="6" stroke-linecap="round"/>
+                <path d="M34 50L14 46" stroke="#F4C145" stroke-width="6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h2 class="hero-heading">
+              ¡Informate, prepárate<br />
+              y cuida a tu familia!
+            </h2>
+            <p class="hero-description">
+              En Poroto, estamos listos para<br />
+              enfrentar las lluvias intensas del<br />
+              Fenómeno El Niño.
+            </p>
+            <button class="btn-dark-pill hero-cta" onclick="switchTab('prevencion')">
+              <span>Conoce más</span>
+              <span class="arrow">→</span>
+            </button>
+          </div>
+
+          <div class="hero-right">
+            <div class="hero-Sparkle-top" aria-hidden="true">
+              <svg viewBox="0 0 50 40" fill="none">
+                <path d="M12 28L5 10" stroke="#0C2D57" stroke-width="4" stroke-linecap="round"/>
+                <path d="M24 25L25 5" stroke="#0C2D57" stroke-width="4" stroke-linecap="round"/>
+                <path d="M36 29L45 14" stroke="#0C2D57" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <!-- Organic shaped plaza frame -->
+            <div class="plaza-blob-frame">
+              <img src="plaza.jpeg" alt="Plaza de Armas de Poroto" class="plaza-hero-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="image-placeholder" style="display:none;">Espacio para imagen: plaza.jpeg</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Feature Cards Row -->
+        <div class="home-cards-grid">
+          <!-- Card 1: Mapa de Poroto -->
+          <div class="home-card">
+            <div class="home-card-header">
+              <div class="card-header-icon pin-navy">
+                <svg viewBox="0 0 28 36" fill="none">
+                  <path d="M14 0C6.27 0 0 6.27 0 14C0 24.5 14 36 14 36C14 36 28 24.5 28 14C28 6.27 21.73 0 14 0Z" fill="#0B3363"/>
+                  <circle cx="14" cy="13.5" r="5.5" fill="#FFF8EE"/>
+                </svg>
+              </div>
+              <h3 class="home-card-title">Mapa de Poroto</h3>
+            </div>
+            <div class="home-card-body card-map-body">
+              <div class="mini-map-preview">
+                <img src="mapa.jpeg" alt="Vista previa del Mapa de Poroto" class="mini-map-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <div class="image-placeholder" style="display:none;">Espacio para mapa.jpeg</div>
+                <button class="btn-dark-pill card-map-btn" onclick="switchTab('mapa')">
+                  <span>Ver mapa</span>
+                  <span class="arrow">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Recomendaciones -->
+          <div class="home-card">
+            <div class="home-card-header">
+              <div class="card-header-icon">
+                <img src="escudo.jpeg" alt="Escudo" class="header-badge-img mix-multiply" onerror="this.style.display='none';" />
+              </div>
+              <h3 class="home-card-title">Recomendaciones</h3>
+            </div>
+            <div class="home-card-body card-rec-body">
+              <div class="rec-megaphone-wrap">
+                <!-- Megaphone SVG matching the first image -->
+                <svg class="megaphone-svg" viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Sound waves -->
+                  <line x1="115" y1="30" x2="128" y2="23" stroke="#7A8B9E" stroke-width="3" stroke-linecap="round"/>
+                  <line x1="119" y1="46" x2="133" y2="45" stroke="#7A8B9E" stroke-width="3" stroke-linecap="round"/>
+                  <line x1="116" y1="62" x2="129" y2="68" stroke="#7A8B9E" stroke-width="3" stroke-linecap="round"/>
+                  <!-- Handle -->
+                  <path d="M35 72L47 104C48.5 108 53 109.5 57 108L62 106C66 104.5 67.5 100 66 96L55 68" fill="#18548C" stroke="#0C2D57" stroke-width="3.5" stroke-linejoin="round"/>
+                  <!-- Rear cap -->
+                  <path d="M15 62C12 54 16 45 24 42L36 37L48 70L36 74C28 77 18 70 15 62Z" fill="#2A73B8" stroke="#0C2D57" stroke-width="3.5"/>
+                  <!-- Main cone -->
+                  <path d="M36 37L92 10L110 74L48 70L36 37Z" fill="#DCEEFF" stroke="#0C2D57" stroke-width="3.5" stroke-linejoin="round"/>
+                  <path d="M42 54L101 42L110 74L48 70L42 54Z" fill="#9BC9F5"/>
+                  <!-- Front rim -->
+                  <ellipse cx="101" cy="42" rx="8" ry="33" transform="rotate(-14 101 42)" fill="#317EC7" stroke="#0C2D57" stroke-width="3.5"/>
+                  <ellipse cx="99" cy="42" rx="4" ry="25" transform="rotate(-14 99 42)" fill="#89BDF0"/>
+                </svg>
+              </div>
+              <div class="rec-card-content">
+                <p class="card-text">
+                  Sigue estos consejos<br />
+                  para estar más seguro.
+                </p>
+                <button class="btn-dark-pill" onclick="switchTab('prevencion')">
+                  <span>Ver consejos</span>
+                  <span class="arrow">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Zonas de Riesgo -->
+          <div class="home-card">
+            <div class="home-card-header">
+              <div class="card-header-icon">
+                <!-- Warning Triangle Icon -->
+                <svg viewBox="0 0 40 36" fill="none">
+                  <path d="M17.4 2.5C18.55 0.5 21.45 0.5 22.6 2.5L38.2 29.5C39.35 31.5 37.9 34 35.6 34H4.4C2.1 34 0.65 31.5 1.8 29.5L17.4 2.5Z" fill="#D93829" stroke="#B52518" stroke-width="1.5"/>
+                  <rect x="18.2" y="11" width="3.6" height="11" rx="1.8" fill="white"/>
+                  <circle cx="20" cy="27" r="2.2" fill="white"/>
+                </svg>
+              </div>
+              <h3 class="home-card-title">Zonas de Riesgo</h3>
+            </div>
+            <div class="home-card-body card-risk-body">
+              <div class="risk-illustration-box">
+                <img src="casa.jpeg" alt="Casa en zona de riesgo" class="risk-house-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <div class="image-placeholder" style="display:none;">casa.jpeg</div>
+                <!-- Water waves overlay at bottom of house to match image 1 -->
+                <div class="flood-waves-overlay" aria-hidden="true">
+                  <svg viewBox="0 0 200 45" preserveAspectRatio="none">
+                    <path d="M0 15 Q 25 5, 50 15 T 100 15 T 150 15 T 200 15 L 200 45 L 0 45 Z" fill="#2A7BC8"/>
+                    <path d="M0 24 Q 25 14, 50 24 T 100 24 T 150 24 T 200 24 L 200 45 L 0 45 Z" fill="#469BE8"/>
+                    <path d="M10 20 Q 30 13, 50 20 M70 28 Q 95 21, 120 28 M140 19 Q 165 12, 190 19" stroke="#A6D8FF" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="risk-card-content">
+                <p class="card-text">
+                  Conoce las zonas<br />
+                  con mayor peligro<br />
+                  de inundación.
+                </p>
+                <button class="btn-dark-pill" onclick="switchTab('mapa')">
+                  <span>Más información</span>
+                  <span class="arrow">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ==========================================
+           TAB 2: MAPA (Segunda Pestaña)
+           ========================================== -->
+      <section id="tab-mapa" class="tab-section">
+        <div class="section-title-banner map-banner-header">
+          <div class="banner-title-pill">
+            <svg class="banner-pin-icon" viewBox="0 0 32 42" fill="none">
+              <path d="M16 0C7.16 0 0 7.16 0 16C0 28 16 42 16 42C16 42 32 28 32 16C32 7.16 24.84 0 16 0Z" fill="#0B2E59"/>
+              <circle cx="16" cy="15" r="6.5" fill="#E6F3FF"/>
+            </svg>
+            <h2 class="section-main-heading">Mapa de Poroto</h2>
+          </div>
+          <p class="section-sub-text">
+            Conoce los principales lugares y<br />
+            las zonas seguras de nuestro distrito.
+          </p>
+
+          <!-- Decorative sparkles on right -->
+          <div class="map-sparkles-right" aria-hidden="true">
+            <svg viewBox="0 0 60 55" fill="none">
+              <path d="M15 28L22 6" stroke="#0C2D57" stroke-width="5" stroke-linecap="round"/>
+              <path d="M26 36L45 18" stroke="#317EC7" stroke-width="5" stroke-linecap="round"/>
+              <path d="M32 46L54 40" stroke="#0C2D57" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="map-tab-layout">
+          <!-- Map Illustration Container -->
+          <div class="map-board-wrapper">
+            <div class="map-frame">
+              <img src="mapa.jpeg" alt="Mapa de Poroto con zonas seguras y lugares de referencia" class="full-map-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="image-placeholder map-placeholder" style="display:none;">
+                Espacio para imagen: <strong>mapa.jpeg</strong>
+              </div>
+              <!-- Red dashed urban limit border overlay matching legend -->
+              <div class="urban-limit-border" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Legend Card ("Leyenda") -->
+          <aside class="map-legend-card">
+            <div class="legend-header">
+              <h3>Leyenda</h3>
+            </div>
+            <ul class="legend-list">
+              <li class="legend-item">
+                <span class="legend-icon">
+                  <svg viewBox="0 0 24 30" fill="none">
+                    <path d="M12 0C5.4 0 0 5.4 0 12C0 21 12 30 12 30C12 30 24 21 24 12C24 5.4 18.6 0 12 0Z" fill="#D93829"/>
+                    <circle cx="12" cy="11.5" r="5" fill="white"/>
+                  </svg>
+                </span>
+                <span class="legend-label">Lugar de referencia</span>
+              </li>
+              <li class="legend-item">
+                <span class="legend-icon">
+                  <svg viewBox="0 0 26 24" fill="none">
+                    <path d="M13 1L1 10H4V22H22V10H25L13 1Z" fill="#1D70B8"/>
+                    <rect x="10" y="14" width="6" height="8" fill="#FFF"/>
+                  </svg>
+                </span>
+                <span class="legend-label">Colegio</span>
+              </li>
+              <li class="legend-item">
+                <span class="legend-icon">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M9 3H15V9H21V15H15V21H9V15H3V9H9V3Z" fill="#D93829"/>
+                  </svg>
+                </span>
+                <span class="legend-label">Posta de Salud</span>
+              </li>
+              <li class="legend-item">
+                <span class="legend-icon">
+                  <svg viewBox="0 0 24 28" fill="none">
+                    <rect x="10" y="18" width="4" height="8" rx="1" fill="#6D4C41"/>
+                    <circle cx="12" cy="10" r="8" fill="#2E9B4F"/>
+                    <circle cx="8" cy="14" r="5.5" fill="#258542"/>
+                    <circle cx="16" cy="14" r="5.5" fill="#38AD5C"/>
+                  </svg>
+                </span>
+                <span class="legend-label">Zona segura</span>
+              </li>
+              <li class="legend-item">
+                <span class="legend-icon">
+                  <span class="dashed-red-line"></span>
+                </span>
+                <span class="legend-label">Límite urbano</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+
+      <!-- ==========================================
+           TAB 3: PREVENCIÓN (Tercera Pestaña)
+           ========================================== -->
+      <section id="tab-prevencion" class="tab-section">
+        <div class="prevencion-layout">
+          <!-- Left Column: Header + 2x2 Grid of Recommendations -->
+          <div class="prevencion-left">
+            <div class="prevencion-header-box">
+              <div class="prev-shield-wrap">
+                <img src="escudo.jpeg" alt="Escudo de prevención" class="prev-shield-img mix-multiply" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <div class="image-placeholder" style="display:none;">escudo.jpeg</div>
+              </div>
+              <div class="prev-header-text">
+                <h2 class="section-main-heading">Recomendaciones</h2>
+                <p class="section-sub-text">
+                  Sigue estos consejos para estar<br />
+                  más seguro ante el Fenómeno El Niño.
+                </p>
+              </div>
+            </div>
+
+            <!-- 2x2 Advice Cards Grid -->
+            <div class="advice-grid">
+              <!-- Advice 1: Mochila -->
+              <div class="advice-card">
+                <div class="advice-img-box">
+                  <img src="mochila.jpeg" alt="Mochila de emergencia" class="advice-img mix-multiply" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                  <div class="image-placeholder" style="display:none;">mochila.jpeg</div>
+                </div>
+                <p class="advice-text">
+                  Prepara tu<br />
+                  mochila de<br />
+                  emergencia.
+                </p>
+              </div>
+
+              <!-- Advice 2: Casa -->
+              <div class="advice-card">
+                <div class="advice-img-box">
+                  <img src="casa.jpeg" alt="Protege tu hogar" class="advice-img mix-multiply" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                  <div class="image-placeholder" style="display:none;">casa.jpeg</div>
+                </div>
+                <p class="advice-text">
+                  Protege tu<br />
+                  hogar y tus<br />
+                  documentos.
+                </p>
+              </div>
+
+              <!-- Advice 3: Triángulo Zona Inundada -->
+              <div class="advice-card">
+                <div class="advice-img-box">
+                  <img src="triangulo.jpeg" alt="Evita cruzar zonas inundadas" class="advice-img mix-multiply" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                  <div class="image-placeholder" style="display:none;">triangulo.jpeg</div>
+                </div>
+                <p class="advice-text">
+                  Evita cruzar<br />
+                  zonas inundadas.
+                </p>
+              </div>
+
+              <!-- Advice 4: Radio -->
+              <div class="advice-card">
+                <div class="advice-img-box">
+                  <img src="radio.jpeg" alt="Radio medios oficiales" class="advice-img mix-multiply" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                  <div class="image-placeholder" style="display:none;">radio.jpeg</div>
+                </div>
+                <p class="advice-text">
+                  Mantente<br />
+                  informado por<br />
+                  medios oficiales.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Girl Character with Megaphone + Banner -->
+          <div class="prevencion-right">
+            <div class="girl-illustration-wrap">
+              <img src="niña.jpeg" alt="Niña brigadista con megáfono" class="girl-img mix-multiply" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="image-placeholder" style="display:none;">Espacio para niña.jpeg</div>
+            </div>
+            <div class="prevention-motto-badge">
+              <p>¡La prevención<br />empieza contigo!</p>
+              <svg class="motto-yellow-swoosh" viewBox="0 0 220 18" fill="none">
+                <path d="M5 14C65 4 145 4 215 8" stroke="#EAB338" stroke-width="3.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ==========================================
+           TAB 4: CONTACTO (Cuarta Pestaña - QR)
+           ========================================== -->
+      <section id="tab-contacto" class="tab-section">
+        <div class="contacto-layout">
+          <!-- Left Column: Contact Details -->
+          <div class="contacto-left">
+            <div class="contacto-header-pill">
+              <div class="contacto-env-box">
+                <img src="mensaje.jpeg" alt="Icono de mensaje" class="contacto-env-img mix-multiply" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <div class="image-placeholder" style="display:none;">mensaje.jpeg</div>
+              </div>
+              <h2 class="section-main-heading">Contáctanos</h2>
+            </div>
+
+            <p class="contacto-intro">
+              ¿Tienes alguna duda, sugerencia<br />
+              o quieres compartir información?<br />
+              <strong>Escríbenos o síguenos:</strong>
+            </p>
+
+            <div class="contact-info-bars">
+              <!-- WhatsApp Bar -->
+              <div class="contact-bar-item">
+                <span class="contact-bar-icon whatsapp-icon">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="11" fill="#25D366"/>
+                    <path d="M16.6 14.2C16.4 14.1 15.1 13.5 14.9 13.4C14.7 13.3 14.5 13.3 14.3 13.5C14.1 13.7 13.7 14.3 13.5 14.4C13.4 14.6 13.2 14.6 13 14.5C12.8 14.4 11.9 14.1 11 13.3C10.3 12.6 9.8 11.8 9.7 11.6C9.6 11.4 9.7 11.2 9.8 11.1C9.9 11 10 10.8 10.2 10.7C10.3 10.6 10.3 10.4 10.4 10.3C10.5 10.1 10.4 10 10.4 9.9C10.3 9.8 9.8 8.6 9.6 8.1C9.4 7.6 9.2 7.7 9.1 7.7H8.6C8.4 7.7 8.2 7.8 8 8C7.8 8.2 7.2 8.8 7.2 10C7.2 11.2 8.1 12.3 8.2 12.5C8.3 12.7 9.9 15.2 12.4 16.2C14.5 17 14.9 16.8 15.4 16.7C15.9 16.6 16.9 16.1 17.1 15.5C17.3 14.9 17.3 14.4 17.2 14.3C17.1 14.2 16.9 14.2 16.6 14.2Z" fill="white"/>
+                  </svg>
+                </span>
+                <span class="contact-bar-text"><strong>WhatsApp:</strong> 987 654 321</span>
+              </div>
+
+              <!-- Correo Bar -->
+              <div class="contact-bar-item">
+                <span class="contact-bar-icon email-icon">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="2" y="4" width="20" height="16" rx="3" fill="#1F6FB5"/>
+                    <path d="M4 6L12 12.5L20 6" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span class="contact-bar-text"><strong>Correo:</strong> poroto.seguro@gmail.com</span>
+              </div>
+
+              <!-- Ubicación Bar -->
+              <div class="contact-bar-item">
+                <span class="contact-bar-icon location-icon">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2C7.58 2 4 5.58 4 10C4 16 12 22 12 22C12 22 20 16 20 10C20 5.58 16.42 2 12 2Z" fill="#154B80"/>
+                    <circle cx="12" cy="9.5" r="3.2" fill="white"/>
+                  </svg>
+                </span>
+                <span class="contact-bar-text">Distrito de Poroto – Trujillo</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: QR Code Card -->
+          <div class="contacto-right">
+            <div class="qr-card-container">
+              <div class="qr-image-wrapper">
+                <img src="qr.jpeg" alt="Código QR @POROTO_SEGURO" class="qr-code-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <div class="image-placeholder" style="display:none;">Espacio para imagen: qr.jpeg</div>
+              </div>
+              <p class="qr-caption">¡Escanea el código QR y síguenos en Instagram!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Decorative Waves before Footer -->
+    <div class="bottom-waves-decor" aria-hidden="true">
+      <svg viewBox="0 0 1440 130" preserveAspectRatio="none">
+        <path fill="#5ea3db" fill-opacity="0.45" d="M0,40 C320,120 620,-20 960,50 C1200,95 1350,40 1440,20 L1440,130 L0,130 Z"></path>
+        <path fill="#337ab7" fill-opacity="0.65" d="M0,75 C380,15 760,125 1140,60 C1280,35 1380,55 1440,70 L1440,130 L0,130 Z"></path>
+      </svg>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-left">
+        <svg class="footer-pin" viewBox="0 0 20 26" fill="none">
+          <path d="M10 0C4.48 0 0 4.48 0 10C0 17.5 10 26 10 26C10 26 20 17.5 20 10C20 4.48 15.52 0 10 0Z" fill="white"/>
+          <circle cx="10" cy="9.5" r="3.8" fill="#0B3566"/>
+        </svg>
+        <span>Distrito de Poroto – Trujillo, La Libertad, Perú</span>
+      </div>
+
+      <div class="footer-center">
+        <span class="footer-line"></span>
+        <span class="footer-motto">Juntos somos más fuertes</span>
+        <span class="footer-line"></span>
+      </div>
+
+      <div class="footer-right" aria-hidden="true">
+        <svg class="footer-wave-emblem" viewBox="0 0 90 30" fill="none">
+          <path d="M5 12C25 12 35 2 55 8C70 12 78 14 88 12" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M12 21C32 21 45 10 65 17C75 20 82 21 88 19" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
